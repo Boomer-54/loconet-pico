@@ -16,6 +16,25 @@ KiCad-Projekt, Schaltplan als PDF und Fertigungsdaten liegen in [`loconet-pico/`
   Last am Bus ≥ 47 kΩ.
 - **Senden:** Q1 (BC557) / Q2 (BC337) ziehen die Leitung über D1 (1N5818) auf Masse.
 - **Schutz:** TVS-Diode D3 (P6KE18CA) am LocoNet, nah an J9/J10.
+- **RJ12-Buchsen J9/J10:** Pin 1 geht nur zu Pin 1 der anderen Buchse, Pin 6 nur zu Pin 6.
+  Pin 1 und Pin 6 sind **nicht** miteinander verbunden.
+
+### Korrektur Pin 1 / Pin 6 (Dezember 2026)
+
+Bis zu dieser Korrektur waren Pin 1 und Pin 6 beider Buchsen miteinander verbunden.
+An einem LocoNet-Funkempfänger hat das einen Kurzschluss verursacht (gelbe LED wurde dunkler).
+Jetzt läuft Pin 6 auf der Oberseite unter den Buchsen-Pins von J9 nach J10,
+Pin 1 auf der Unterseite über den Pins zwischen den Pads von D3 hindurch.
+
+**Schon gefertigte Platinen** lassen sich auf der Oberseite mit drei Schnitten umbauen:
+
+1. Leiterbahn unter J9 zwischen Pin 1 und Pin 6 durchtrennen.
+2. Leiterbahn unter J10 zwischen Pin 1 und Pin 6 durchtrennen.
+3. Die lange Leiterbahn von J9 Pin 6 nach J10 Pin 1 durchtrennen.
+
+Danach sind Pin 1 und 6 offen. Das Board selbst braucht diese Pins nicht.
+Wer sie zwischen den Buchsen durchreichen will, lötet auf der Unterseite
+zwei Drähte: J9-1 nach J10-1 und J9-6 nach J10-6.
 
 ## Getestet mit
 
